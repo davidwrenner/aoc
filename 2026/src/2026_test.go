@@ -31,7 +31,14 @@ func Test_Small(t *testing.T) {
 			part: A,
 			f:    "01s.txt",
 			fn:   A01,
-			want: "0",
+			want: "186276",
+		},
+		{
+			day:  1,
+			part: B,
+			f:    "01s.txt",
+			fn:   B01,
+			want: "193050",
 		},
 	}
 	for _, tt := range tests {
@@ -55,6 +62,12 @@ func Test_Real(t *testing.T) {
 			part: A,
 			f:    "01.txt",
 			fn:   A01,
+		},
+		{
+			day:  1,
+			part: B,
+			f:    "01.txt",
+			fn:   B01,
 		},
 	}
 	for _, tt := range tests {
