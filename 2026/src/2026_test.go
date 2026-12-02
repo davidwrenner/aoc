@@ -3,6 +3,8 @@ package src
 import (
 	"testing"
 
+	"github.com/davidwrenner/aoc/2026/src/one"
+	"github.com/davidwrenner/aoc/2026/src/two"
 	"github.com/matryer/is"
 )
 
@@ -30,15 +32,29 @@ func Test_Small(t *testing.T) {
 			day:  1,
 			part: A,
 			f:    "01s.txt",
-			fn:   A01,
+			fn:   one.A01,
 			want: "186276",
 		},
 		{
 			day:  1,
 			part: B,
 			f:    "01s.txt",
-			fn:   B01,
+			fn:   one.B01,
 			want: "193050",
+		},
+		{
+			day:  2,
+			part: A,
+			f:    "02s.txt",
+			fn:   two.A02,
+			want: "16",
+		},
+		{
+			day:  2,
+			part: B,
+			f:    "02s2.txt",
+			fn:   two.B02,
+			want: "32",
 		},
 	}
 	for _, tt := range tests {
@@ -61,13 +77,25 @@ func Test_Real(t *testing.T) {
 			day:  1,
 			part: A,
 			f:    "01.txt",
-			fn:   A01,
+			fn:   one.A01,
 		},
 		{
 			day:  1,
 			part: B,
 			f:    "01.txt",
-			fn:   B01,
+			fn:   one.B01,
+		},
+		{
+			day:  2,
+			part: A,
+			f:    "02.txt",
+			fn:   two.A02,
+		},
+		{
+			day:  2,
+			part: B,
+			f:    "02.txt",
+			fn:   two.B02,
 		},
 	}
 	for _, tt := range tests {

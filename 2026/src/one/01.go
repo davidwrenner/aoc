@@ -1,4 +1,4 @@
-package src
+package one
 
 import (
 	"cmp"
