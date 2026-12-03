@@ -25,36 +25,36 @@ func Test_Small(t *testing.T) {
 		day  int
 		part section
 		f    string // relative to ../input/
-		fn   func(string) (string, error)
-		want string
+		fn   func(string) (int, error)
+		want int
 	}{
 		{
 			day:  1,
 			part: A,
 			f:    "01s.txt",
-			fn:   one.A01,
-			want: "186276",
+			fn:   one.A,
+			want: 186276,
 		},
 		{
 			day:  1,
 			part: B,
 			f:    "01s.txt",
-			fn:   one.B01,
-			want: "193050",
+			fn:   one.B,
+			want: 193050,
 		},
 		{
 			day:  2,
 			part: A,
 			f:    "02s.txt",
-			fn:   two.A02,
-			want: "16",
+			fn:   two.A,
+			want: 16,
 		},
 		{
 			day:  2,
 			part: B,
 			f:    "02s2.txt",
-			fn:   two.B02,
-			want: "32",
+			fn:   two.B,
+			want: 32,
 		},
 	}
 	for _, tt := range tests {
@@ -71,36 +71,36 @@ func Test_Real(t *testing.T) {
 		day  int
 		part section
 		f    string // relative to ../input/
-		fn   func(string) (string, error)
+		fn   func(string) (int, error)
 	}{
 		{
 			day:  1,
 			part: A,
 			f:    "01.txt",
-			fn:   one.A01,
+			fn:   one.A,
 		},
 		{
 			day:  1,
 			part: B,
 			f:    "01.txt",
-			fn:   one.B01,
+			fn:   one.B,
 		},
 		{
 			day:  2,
 			part: A,
 			f:    "02.txt",
-			fn:   two.A02,
+			fn:   two.A,
 		},
 		{
 			day:  2,
 			part: B,
 			f:    "02.txt",
-			fn:   two.B02,
+			fn:   two.B,
 		},
 	}
 	for _, tt := range tests {
 		got, err := tt.fn(tt.f)
 		is.NoErr(err)
-		t.Logf("2026.%d.%s: %s\n", tt.day, tt.part.String(), got)
+		t.Logf("2026.%d.%s: %d\n", tt.day, tt.part.String(), got)
 	}
 }

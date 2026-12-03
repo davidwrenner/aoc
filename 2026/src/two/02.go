@@ -5,7 +5,6 @@ import (
 	"os"
 	"path/filepath"
 	"slices"
-	"strconv"
 	"strings"
 )
 
@@ -31,16 +30,16 @@ func dist(from, to string) int {
 	return d
 }
 
-func A02(fp string) (string, error) {
+func A(fp string) (int, error) {
 	in, err := parse(fp)
 	if err != nil {
-		return "", err
+		return 0, err
 	}
 	distance := 0
 	for _, op := range in[0] {
 		distance += dist(string(waypoints[distance%len(waypoints)]), string(op))
 	}
-	return strconv.Itoa(distance), nil
+	return distance, nil
 }
 
 var priority = map[string]int{
@@ -60,14 +59,14 @@ func optimalProgram(src string) string {
 	return strings.Join(sorted, "")
 }
 
-func B02(fp string) (string, error) {
+func B(fp string) (int, error) {
 	in, err := parse(fp)
 	if err != nil {
-		return "", err
+		return 0, err
 	}
 	distance := 0
 	for _, op := range optimalProgram(in[0]) {
 		distance += dist(string(waypoints[distance%len(waypoints)]), string(op))
 	}
-	return strconv.Itoa(distance), nil
+	return distance, nil
 }

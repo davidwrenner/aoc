@@ -30,32 +30,32 @@ func countElements(in []string) (map[int]int, error) {
 	return counts, nil
 }
 
-func A01(fp string) (string, error) {
+func A(fp string) (int, error) {
 	in, err := parse(fp)
 	if err != nil {
-		return "", err
+		return 0, err
 	}
 	counts, err := countElements(in)
 	if err != nil {
-		return "", err
+		return 0, err
 	}
 	sorted := slices.SortedFunc(maps.Keys(counts), func(a, b int) int {
 		return cmp.Compare(counts[b], counts[a])
 	})
-	return strconv.Itoa(sorted[0] * sorted[1] * sorted[2]), nil
+	return sorted[0] * sorted[1] * sorted[2], nil
 }
 
-func B01(fp string) (string, error) {
+func B(fp string) (int, error) {
 	in, err := parse(fp)
 	if err != nil {
-		return "", err
+		return 0, err
 	}
 	counts, err := countElements(in)
 	if err != nil {
-		return "", err
+		return 0, err
 	}
 	sorted := slices.SortedFunc(maps.Keys(counts), func(a, b int) int {
 		return cmp.Compare(counts[a], counts[b])
 	})
-	return strconv.Itoa(sorted[0] * sorted[1] * sorted[2]), nil
+	return sorted[0] * sorted[1] * sorted[2], nil
 }
