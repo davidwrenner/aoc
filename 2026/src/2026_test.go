@@ -4,6 +4,7 @@ import (
 	"testing"
 
 	"github.com/davidwrenner/aoc/2026/src/one"
+	"github.com/davidwrenner/aoc/2026/src/three"
 	"github.com/davidwrenner/aoc/2026/src/two"
 	"github.com/matryer/is"
 )
@@ -20,7 +21,6 @@ func (s section) String() string {
 }
 
 func Test_Small(t *testing.T) {
-	is := is.New(t)
 	tests := []struct {
 		day  int
 		part section
@@ -56,17 +56,89 @@ func Test_Small(t *testing.T) {
 			fn:   two.B,
 			want: 32,
 		},
+		{
+			day:  3,
+			part: A,
+			f:    "03s.txt",
+			fn:   three.A,
+			want: 2,
+		},
+		{
+			day:  3,
+			part: A,
+			f:    "03s2.txt",
+			fn:   three.A,
+			want: 5,
+		},
+		{
+			day:  3,
+			part: A,
+			f:    "03s3.txt",
+			fn:   three.A,
+			want: 30,
+		},
+		{
+			day:  3,
+			part: A,
+			f:    "03s4.txt",
+			fn:   three.A,
+			want: 1,
+		},
+		{
+			day:  3,
+			part: B,
+			f:    "03s5.txt",
+			fn:   three.B,
+			want: 1,
+		},
+		{
+			day:  3,
+			part: B,
+			f:    "03s6.txt",
+			fn:   three.B,
+			want: 5,
+		},
+		{
+			day:  3,
+			part: B,
+			f:    "03s7.txt",
+			fn:   three.B,
+			want: 196,
+		},
+		{
+			day:  3,
+			part: B,
+			f:    "03s8.txt",
+			fn:   three.B,
+			want: 6,
+		},
+		{
+			day:  3,
+			part: B,
+			f:    "03s9.txt",
+			fn:   three.B,
+			want: 1,
+		},
+		{
+			day:  3,
+			part: B,
+			f:    "03s10.txt",
+			fn:   three.B,
+			want: 6,
+		},
 	}
 	for _, tt := range tests {
-		got, err := tt.fn(tt.f)
-		is.NoErr(err)
-		is.Equal(got, tt.want)
+		t.Run(tt.f, func(t *testing.T) {
+			is := is.New(t)
+			got, err := tt.fn(tt.f)
+			is.NoErr(err)
+			is.Equal(got, tt.want)
+		})
 	}
 }
 
 // Test_Real is intended to be run with -v
 func Test_Real(t *testing.T) {
-	is := is.New(t)
 	tests := []struct {
 		day  int
 		part section
@@ -97,10 +169,25 @@ func Test_Real(t *testing.T) {
 			f:    "02.txt",
 			fn:   two.B,
 		},
+		{
+			day:  3,
+			part: A,
+			f:    "03.txt",
+			fn:   three.A,
+		},
+		{
+			day:  3,
+			part: B,
+			f:    "03.txt",
+			fn:   three.B,
+		},
 	}
 	for _, tt := range tests {
-		got, err := tt.fn(tt.f)
-		is.NoErr(err)
-		t.Logf("2026.%d.%s: %d\n", tt.day, tt.part.String(), got)
+		t.Run(tt.f, func(t *testing.T) {
+			is := is.New(t)
+			got, err := tt.fn(tt.f)
+			is.NoErr(err)
+			t.Logf("2026.%d.%s: %d\n", tt.day, tt.part.String(), got)
+		})
 	}
 }
