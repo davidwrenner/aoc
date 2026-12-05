@@ -3,6 +3,7 @@ package src
 import (
 	"testing"
 
+	"github.com/davidwrenner/aoc/2026/src/five"
 	"github.com/davidwrenner/aoc/2026/src/four"
 	"github.com/davidwrenner/aoc/2026/src/one"
 	"github.com/davidwrenner/aoc/2026/src/three"
@@ -141,6 +142,20 @@ func Test_Small(t *testing.T) {
 			fn:   four.B,
 			want: 16,
 		},
+		{
+			day:  5,
+			part: A,
+			f:    "05s.txt",
+			fn:   five.A,
+			want: 4268,
+		},
+		{
+			day:  5,
+			part: B,
+			f:    "05s.txt",
+			fn:   five.B,
+			want: 35332647,
+		},
 	}
 	for _, tt := range tests {
 		t.Run(tt.f, func(t *testing.T) {
@@ -207,6 +222,18 @@ func Test_Real(t *testing.T) {
 			part: B,
 			f:    "04.txt",
 			fn:   four.B,
+		},
+		{
+			day:  5,
+			part: A,
+			f:    "05.txt",
+			fn:   five.A,
+		},
+		{
+			day:  5,
+			part: B,
+			f:    "05.txt",
+			fn:   five.B,
 		},
 	}
 	for _, tt := range tests {
