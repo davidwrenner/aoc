@@ -1,11 +1,13 @@
 package src
 
 import (
+	"fmt"
 	"testing"
 
 	"github.com/davidwrenner/aoc/2026/src/five"
 	"github.com/davidwrenner/aoc/2026/src/four"
 	"github.com/davidwrenner/aoc/2026/src/one"
+	"github.com/davidwrenner/aoc/2026/src/six"
 	"github.com/davidwrenner/aoc/2026/src/three"
 	"github.com/davidwrenner/aoc/2026/src/two"
 	"github.com/matryer/is"
@@ -24,11 +26,12 @@ func (s section) String() string {
 
 func Test_Small(t *testing.T) {
 	tests := []struct {
-		day  int
-		part section
-		f    string // relative to ../input/
-		fn   func(string) (int, error)
-		want int
+		day   int
+		part  section
+		f     string // relative to ../input/
+		fn    func(string) (int, error)
+		fnStr func(string) (string, error)
+		want  any
 	}{
 		{
 			day:  1,
@@ -156,13 +159,34 @@ func Test_Small(t *testing.T) {
 			fn:   five.B,
 			want: 35332647,
 		},
+		{
+			day:  6,
+			part: A,
+			f:    "06s.txt",
+			fn:   six.A,
+			want: 6,
+		},
+		{
+			day:   6,
+			part:  B,
+			f:     "06s.txt",
+			fnStr: six.B,
+			want:  "12,22",
+		},
 	}
 	for _, tt := range tests {
-		t.Run(tt.f, func(t *testing.T) {
+		t.Run(fmt.Sprintf("2026.%d.%s", tt.day, tt.part.String()), func(t *testing.T) {
 			is := is.New(t)
-			got, err := tt.fn(tt.f)
-			is.NoErr(err)
-			is.Equal(got, tt.want)
+			if tt.fn != nil {
+				got, err := tt.fn(tt.f)
+				is.NoErr(err)
+				is.Equal(got, tt.want)
+			}
+			if tt.fnStr != nil {
+				got, err := tt.fnStr(tt.f)
+				is.NoErr(err)
+				is.Equal(got, tt.want)
+			}
 		})
 	}
 }
@@ -170,10 +194,11 @@ func Test_Small(t *testing.T) {
 // Test_Real is intended to be run with -v
 func Test_Real(t *testing.T) {
 	tests := []struct {
-		day  int
-		part section
-		f    string // relative to ../input/
-		fn   func(string) (int, error)
+		day   int
+		part  section
+		f     string // relative to ../input/
+		fn    func(string) (int, error)
+		fnStr func(string) (string, error)
 	}{
 		{
 			day:  1,
@@ -235,13 +260,32 @@ func Test_Real(t *testing.T) {
 			f:    "05.txt",
 			fn:   five.B,
 		},
+		{
+			day:  6,
+			part: A,
+			f:    "06.txt",
+			fn:   six.A,
+		},
+		{
+			day:   6,
+			part:  B,
+			f:     "06.txt",
+			fnStr: six.B,
+		},
 	}
 	for _, tt := range tests {
-		t.Run(tt.f, func(t *testing.T) {
+		t.Run(fmt.Sprintf("2026.%d.%s", tt.day, tt.part.String()), func(t *testing.T) {
 			is := is.New(t)
-			got, err := tt.fn(tt.f)
-			is.NoErr(err)
-			t.Logf("2026.%d.%s: %d\n", tt.day, tt.part.String(), got)
+			if tt.fn != nil {
+				got, err := tt.fn(tt.f)
+				is.NoErr(err)
+				t.Logf("2026.%d.%s: %d\n", tt.day, tt.part.String(), got)
+			}
+			if tt.fnStr != nil {
+				got, err := tt.fnStr(tt.f)
+				is.NoErr(err)
+				t.Logf("2026.%d.%s: %s\n", tt.day, tt.part.String(), got)
+			}
 		})
 	}
 }
