@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"testing"
 
+	"github.com/davidwrenner/aoc/2026/src/eight"
 	"github.com/davidwrenner/aoc/2026/src/five"
 	"github.com/davidwrenner/aoc/2026/src/four"
 	"github.com/davidwrenner/aoc/2026/src/one"
@@ -173,6 +174,20 @@ func Test_Small(t *testing.T) {
 			fnStr: six.B,
 			want:  "12,22",
 		},
+		{
+			day:   8,
+			part:  A,
+			f:     "08s.txt",
+			fnStr: eight.A,
+			want:  "dceacbed",
+		},
+		{
+			day:   8,
+			part:  B,
+			f:     "08s.txt",
+			fnStr: eight.B,
+			want:  "edebcaac",
+		},
 	}
 	for _, tt := range tests {
 		t.Run(fmt.Sprintf("2026.%d.%s", tt.day, tt.part.String()), func(t *testing.T) {
@@ -271,6 +286,18 @@ func Test_Real(t *testing.T) {
 			part:  B,
 			f:     "06.txt",
 			fnStr: six.B,
+		},
+		{
+			day:   8,
+			part:  A,
+			f:     "08.txt",
+			fnStr: eight.A,
+		},
+		{
+			day:   8,
+			part:  B,
+			f:     "08.txt",
+			fnStr: eight.B,
 		},
 	}
 	for _, tt := range tests {
